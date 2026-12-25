@@ -20,6 +20,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Remove duplicate old package
+        run: rm -rf app/src/main/java/com/ffcapture
+
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
