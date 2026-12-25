@@ -112,7 +112,7 @@ class VarintToolActivity : AppCompatActivity() {
             sb.appendLine()
             sb.appendLine("── serialize_packet(seq=$seq, msg_id=970, sub=0, flags=$flags) ──")
             sb.appendLine("Full packet (${full.size}B):")
-            sb.appendLine(full.chunked(1).map { it[0] }
+            sb.appendLine(full.toList()
                 .chunked(16).joinToString("\n") { row ->
                     row.joinToString(" ") { "%02x".format(it) }
                 })
